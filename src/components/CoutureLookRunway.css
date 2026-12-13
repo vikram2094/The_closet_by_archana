@@ -1,0 +1,359 @@
+.runway-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.runway-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.runway-nav-arrows {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.runway-circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 167, 125, 0.55);
+  background: #fffdf9;
+  color: #493b32;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.runway-circle-btn:hover {
+  background-color: #c5a77d;
+  color: #fff;
+}
+
+.runway-stage {
+  background-color: #f5f1e9;
+  border: 1px solid rgba(197, 167, 125, 0.32);
+  border-radius: 18px;
+  padding: clamp(1rem, 3vw, 2rem);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.runway-stage:active {
+  cursor: grabbing;
+}
+
+.runway-visual-frame {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #efe7da 100%);
+  border: 1px solid rgba(197, 167, 125, 0.25);
+}
+
+.runway-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: runwayFade 0.45s ease;
+}
+
+@keyframes runwayFade {
+  from {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.runway-hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(248, 244, 236, 0.94);
+  border: 1.5px solid #c5a77d;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem 0.28rem 0.38rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(73, 59, 50, 0.16);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 6;
+}
+
+.runway-hotspot-pin:hover,
+.runway-hotspot-pin.is-active {
+  background-color: #493b32;
+  color: #f8f4ec;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.hotspot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #c5a77d;
+  border: 2px solid #fffdf9;
+  flex-shrink: 0;
+}
+
+.hotspot-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hotspot-product-card {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  background: rgba(255, 253, 249, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 167, 125, 0.5);
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 0.85rem;
+  box-shadow: 0 14px 32px rgba(73, 59, 50, 0.2);
+  z-index: 10;
+}
+
+.hotspot-card-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  color: #493b32;
+  cursor: pointer;
+}
+
+.hotspot-product-card img {
+  width: 74px;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hotspot-card-info h4 {
+  margin: 0 0 0.2rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.hotspot-card-price {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.hotspot-card-fabric {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 0.74rem;
+  color: #6b5b50;
+}
+
+.hotspot-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hotspot-card-actions .btn-couture-primary,
+.hotspot-card-actions .btn-couture-outline {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.68rem;
+}
+
+.runway-angle-bar {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.runway-angle-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: #6b5b50;
+}
+
+.runway-angle-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.angle-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 167, 125, 0.45);
+  background: #fffdf9;
+  color: #493b32;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.angle-pill.is-active {
+  background: #493b32;
+  color: #f8f4ec;
+  border-color: #493b32;
+}
+
+.runway-look-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.look-tab-btn {
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 167, 125, 0.5);
+  background: #fffdf9;
+  color: #493b32;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.look-tab-btn.is-active,
+.look-tab-btn:hover {
+  background-color: #493b32;
+  color: #f8f4ec;
+  border-color: #493b32;
+}
+
+.in-this-look-wrap {
+  border-top: 1px solid rgba(197, 167, 125, 0.3);
+  padding-top: 2rem;
+}
+
+.in-this-look-title {
+  margin: 0 0 1.25rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.14em;
+}
+
+.in-this-look-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.look-product-card {
+  background: #fffdf9;
+  border: 1px solid rgba(197, 167, 125, 0.28);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.look-product-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.look-product-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.look-product-body h4 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.look-product-price {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.look-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.look-product-actions .btn-couture-primary,
+.look-product-actions .btn-couture-outline {
+  padding: 0.52rem 0.85rem;
+  font-size: 0.68rem;
+}
+
+.complete-look-banner {
+  margin-top: 1.75rem;
+  background: #f5f1e9;
+  border: 1px solid rgba(197, 167, 125, 0.45);
+  border-radius: 14px;
+  padding: 1.35rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.complete-look-banner h4 {
+  margin: 0.2rem 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.complete-look-banner p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .in-this-look-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .in-this-look-grid {
+    grid-template-columns: 1fr;
+  }
+  .hotspot-label {
+    display: none;
+  }
+}
+
