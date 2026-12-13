@@ -105,12 +105,28 @@
 }
 
 .hotspot-dot {
-  width: 10px;
-  height: 10px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background-color: #c5a77d;
+  background: radial-gradient(circle, #dfc18d 0%, #b89252 100%);
   border: 2px solid #fffdf9;
+  color: #fffdf9;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  animation: hotspotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hotspotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(197, 167, 125, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(197, 167, 125, 0);
+  }
 }
 
 .hotspot-label {
@@ -348,12 +364,63 @@
   }
 }
 
-@media (max-width: 600px) {
-  .in-this-look-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 680px) {
+  .runway-section {
+    padding: 2rem 1rem;
   }
+
+  .runway-stage {
+    padding: 0.75rem;
+    border-radius: 14px;
+  }
+
+  .runway-hotspot-pin {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0.4rem;
+    justify-content: center;
+  }
+
   .hotspot-label {
     display: none;
+  }
+
+  .runway-look-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .runway-look-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .look-tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .in-this-look-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.85rem;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .in-this-look-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .in-this-look-grid > * {
+    flex: 0 0 74vw;
+    max-width: 280px;
+    scroll-snap-align: start;
   }
 }
 

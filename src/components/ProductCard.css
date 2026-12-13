@@ -109,7 +109,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.55rem 0.5rem;
+  min-height: 38px;
+  padding: 0.5rem 0.5rem;
   border-radius: 8px;
   border: 1px solid rgba(197, 167, 125, 0.45);
   background: rgba(248, 244, 236, 0.96);

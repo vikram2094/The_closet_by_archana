@@ -1,7 +1,7 @@
 .site-footer {
   background-color: #4a1f24;
   color: #f8f4ec;
-  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 4vw, 3rem) calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .footer-grid {

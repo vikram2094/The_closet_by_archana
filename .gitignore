@@ -5,3 +5,4 @@ dist-ssr
 .env
 server/data.json
 .DS_Store
+

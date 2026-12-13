@@ -134,6 +134,16 @@
   cursor: pointer;
 }
 
+.cart-clear-btn {
+  background: transparent;
+  border: none;
+  color: #8c6b32;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .cart-drawer-footer {
   padding: 1.15rem 1.25rem 1.35rem;
   border-top: 1px solid rgba(197, 167, 125, 0.3);

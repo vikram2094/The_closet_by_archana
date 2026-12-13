@@ -13,6 +13,7 @@ export const CartDrawer: React.FC = () => {
     setCartDrawerOpen,
     updateCartQuantity,
     removeFromCart,
+    clearCart,
     cartTotals,
   } = useStore();
   const navigate = useNavigate();
@@ -29,16 +30,27 @@ export const CartDrawer: React.FC = () => {
         <div className="cart-drawer-header">
           <div className="cart-drawer-title-row">
             <ShoppingBag size={18} />
-            <h2>Your Couture Bag ({cartTotals.itemCount})</h2>
+            <h2>Your Shopping Bag ({cartTotals.itemCount})</h2>
           </div>
-          <button
-            type="button"
-            className="nav-icon-btn"
-            onClick={() => setCartDrawerOpen(false)}
-            aria-label="Close bag"
-          >
-            <X size={20} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            {cart.length > 0 && (
+              <button
+                type="button"
+                className="cart-clear-btn"
+                onClick={clearCart}
+              >
+                Clear All
+              </button>
+            )}
+            <button
+              type="button"
+              className="nav-icon-btn"
+              onClick={() => setCartDrawerOpen(false)}
+              aria-label="Close bag"
+            >
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         <div className="cart-drawer-items">

@@ -135,9 +135,9 @@ export const CoutureLookRunway: React.FC = () => {
             draggable={false}
           />
 
-          {/* Antique-Gold Interactive Hotspot Pins */}
+          {/* Numbered Antique-Gold Interactive Hotspot Pins */}
           {angleIndex === 0 &&
-            currentLook.hotspots.map((pin) => (
+            currentLook.hotspots.map((pin, idx) => (
               <button
                 key={pin.id}
                 type="button"
@@ -151,7 +151,7 @@ export const CoutureLookRunway: React.FC = () => {
                 aria-label={`Inspect ${pin.label}`}
                 title={pin.label}
               >
-                <span className="hotspot-dot" />
+                <span className="hotspot-dot">{idx + 1}</span>
                 <span className="hotspot-label">{pin.label}</span>
               </button>
             ))}

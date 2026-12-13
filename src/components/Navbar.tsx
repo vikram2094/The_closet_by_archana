@@ -48,6 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   };
 
   return (
+    <>
     <header className={`site-header ${isHome ? 'is-transparent-home' : ''}`}>
 
       <nav className="site-nav" aria-label="Main navigation">
@@ -104,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             <Search size={19} />
           </button>
 
-          <Link to="/account" className="nav-icon-btn" aria-label="Customer account">
+          <Link to="/account" className="nav-icon-btn desktop-tablet-only" aria-label="Customer account">
             <User size={19} />
           </Link>
 
@@ -182,7 +183,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
         <div className="mobile-drawer-backdrop" onClick={() => setMobileOpen(false)}>
           <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-drawer-head">
-              <span>THE CLOSET BY ARCHANA</span>
+              <img
+                src="/logo-layers/logo-exact-transparent.png"
+                alt="THE CLOSET BY ARCHANA"
+                className="mobile-drawer-logo"
+              />
               <button
                 type="button"
                 className="nav-icon-btn"
@@ -193,34 +198,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
               </button>
             </div>
             <ul className="mobile-drawer-links">
-              {NAV_LINKS.map((item) => (
+              {[
+                { label: 'Home', to: '/' },
+                { label: 'Collections', to: '/shop' },
+                { label: 'Bridal Studio', to: '/bridal-studio' },
+                { label: 'About', to: '/about' },
+                { label: 'Contact', to: '/contact' },
+                { label: 'My Account', to: '/account' },
+                { label: 'Wishlist', to: '/account?tab=wishlist' },
+              ].map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="mobile-drawer-link"
+                    className={`mobile-drawer-link ${pathname === item.to ? 'is-active' : ''}`}
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="mobile-drawer-link"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setCartDrawerOpen(true);
+                  }}
+                  className="mobile-drawer-link mobile-drawer-btn-link"
                 >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="mobile-drawer-link"
-                >
-                  Studio Admin
-                </Link>
+                  <span>Cart</span>
+                  {cartTotals.itemCount > 0 && (
+                    <span className="drawer-cart-badge">{cartTotals.itemCount}</span>
+                  )}
+                </button>
               </li>
             </ul>
             <button
@@ -237,6 +247,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
         </div>
       )}
     </header>
+
+      {/* Compact Mobile Bottom Navigation Bar */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <Link to="/" className={`bottom-nav-item ${pathname === '/' ? 'is-active' : ''}`}>
+          <span>Home</span>
+        </Link>
+        <Link to="/shop" className={`bottom-nav-item ${pathname === '/shop' ? 'is-active' : ''}`}>
+          <span>Shop</span>
+        </Link>
+        <Link
+          to="/account?tab=wishlist"
+          className="bottom-nav-item"
+        >
+          <span>Wishlist</span>
+        </Link>
+        <button
+          type="button"
+          className="bottom-nav-item"
+          onClick={() => setCartDrawerOpen(true)}
+        >
+          <span>Cart {cartTotals.itemCount > 0 ? `(${cartTotals.itemCount})` : ''}</span>
+        </button>
+        <Link
+          to="/account"
+          className={`bottom-nav-item ${pathname === '/account' ? 'is-active' : ''}`}
+        >
+          <span>Account</span>
+        </Link>
+      </nav>
+    </>
   );
 };
 

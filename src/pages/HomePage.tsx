@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Mail,
   MapPin,
   MessageCircle,
@@ -70,8 +72,51 @@ const GALLERY_IMAGES = [
   { src: '/images/collection-kidswear.png', alt: 'Festive heirloom kidswear' },
 ];
 
+const HERO_LOOKS = [
+  {
+    number: '01',
+    caption: 'Bridal Couture',
+    image: '/images/hero-bride-transparent.png',
+    alt: 'Dusty rose and antique gold bridal lehenga',
+    isCutout: true,
+  },
+  {
+    number: '02',
+    caption: 'Handwoven Sarees',
+    image: '/images/collection-sarees.png',
+    alt: 'Champagne Banarasi silk saree',
+  },
+  {
+    number: '03',
+    caption: 'Silk Anarkalis',
+    image: '/images/collection-anarkali.png',
+    alt: 'Sage and ivory silk Anarkali',
+  },
+  {
+    number: '04',
+    caption: 'Designer Blouses',
+    image: '/images/collection-blouses.png',
+    alt: 'Hand-embroidered bridal blouse',
+  },
+  {
+    number: '05',
+    caption: 'Zardozi Atelier',
+    image: '/images/craftsmanship-zari.png',
+    alt: 'Close-up hand zardozi embroidery',
+  },
+  {
+    number: '06',
+    caption: 'Festive Kidswear',
+    image: '/images/collection-kidswear.png',
+    alt: 'Festive heirloom kidswear',
+  },
+];
+
 export const HomePage: React.FC = () => {
   const { products, siteContent, submitEnquiry, subscribeNewsletter } = useStore();
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -81,6 +126,15 @@ export const HomePage: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > 45);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const activeHeroLook = HERO_LOOKS[heroSlideIdx];
   const newArrivals = products.filter((p) => p.isNewArrival).slice(0, 4);
   const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 4);
 
@@ -116,8 +170,21 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="home-page">
-      {/* 2. Large Bridal Fashion Hero */}
+      {/* 2. Large Bridal Fashion Hero (6 Looks + 01/06 Slide Indicator) */}
       <section className="hero-section hero-2d-editorial" aria-label="The Closet by Archana">
+        <img
+          src="/logo-layers/petal-1.png"
+          alt=""
+          className="hero-floating-petal petal-a"
+          aria-hidden="true"
+        />
+        <img
+          src="/logo-layers/petal-1.png"
+          alt=""
+          className="hero-floating-petal petal-b"
+          aria-hidden="true"
+        />
+
         <div className="hero-content">
           <div className="hero-brand-pill">
             <img
@@ -125,10 +192,15 @@ export const HomePage: React.FC = () => {
               alt="TC Monogram"
               className="hero-mini-logo"
             />
-            <span>Hyderabad Bridal Couture · {siteContent.instagramHandle}</span>
+            <span>Hyderabad Bridal Couture · {activeHeroLook.caption}</span>
           </div>
 
-          <h1 className="hero-heading">TIMELESS ELEGANCE, BEAUTIFULLY CRAFTED</h1>
+          <h1 className="hero-heading">
+            <span className="hero-line">TIMELESS</span>
+            <span className="hero-line delay-1">ELEGANCE,</span>
+            <span className="hero-line delay-2">BEAUTIFULLY</span>
+            <span className="hero-line delay-3">CRAFTED</span>
+          </h1>
           <p className="hero-subheading">
             Discover bespoke bridal couture and timeless handcrafted designs.
           </p>
@@ -143,14 +215,59 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="hero-2d-media-frame">
+        <div className={`hero-2d-media-frame ${activeHeroLook.isCutout ? 'is-transparent-cutout' : ''}`}>
           <img
-            src="/images/collection-bridal.png"
-            alt="The Closet by Archana Bridal Couture Lehenga"
+            key={activeHeroLook.number}
+            src={activeHeroLook.image}
+            alt={activeHeroLook.alt}
             className="hero-2d-photo"
           />
           <div className="hero-2d-caption-badge">
-            <span>Signature Bridal Atelier</span>
+            <span>{activeHeroLook.caption}</span>
+          </div>
+        </div>
+
+        {/* Bottom 01 / 06 Progress Bar + Circular Prev/Next + Scroll Cue */}
+        <div className="hero-bottom-bar">
+          <div className="hero-slide-counter">
+            <span>{activeHeroLook.number} / 0{HERO_LOOKS.length}</span>
+            <div className="hero-progress-track">
+              <div
+                className="hero-progress-fill"
+                style={{ width: `${((heroSlideIdx + 1) / HERO_LOOKS.length) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className={`hero-scroll-cue ${scrolledPastHero ? 'is-faded' : ''}`}
+            onClick={() =>
+              document.getElementById('runway-looks')?.scrollIntoView({ behavior: 'smooth' })
+            }
+          >
+            Scroll to Explore
+          </button>
+
+          <div className="hero-slide-arrows">
+            <button
+              type="button"
+              className="hero-arrow-circle"
+              onClick={() =>
+                setHeroSlideIdx((p) => (p - 1 + HERO_LOOKS.length) % HERO_LOOKS.length)
+              }
+              aria-label="Previous hero look"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              className="hero-arrow-circle"
+              onClick={() => setHeroSlideIdx((p) => (p + 1) % HERO_LOOKS.length)}
+              aria-label="Next hero look"
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
         </div>
       </section>
@@ -165,9 +282,9 @@ export const HomePage: React.FC = () => {
         aria-labelledby="category-heading"
       >
         <div className="section-header">
-          <span className="eyebrow-label">Browse Silhouettes</span>
+          <span className="eyebrow-label">Shop By Category</span>
           <h2 id="category-heading" className="section-title">
-            Shop By Category
+            Explore Our Collections
           </h2>
         </div>
 
@@ -191,6 +308,12 @@ export const HomePage: React.FC = () => {
               </div>
             </Link>
           ))}
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
+          <Link to="/shop" className="btn-couture-primary">
+            View All Collections <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
 
