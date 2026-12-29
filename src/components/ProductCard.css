@@ -1,16 +1,19 @@
 .product-card {
-  background-color: #fffdf9;
-  border: 1px solid rgba(197, 167, 125, 0.22);
-  border-radius: 12px;
+  background-color: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 167, 125, 0.26);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 8px 24px rgba(73, 59, 50, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(73, 59, 50, 0.08);
+  transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateY(-5px);
+  border-color: rgba(184, 149, 89, 0.5);
+  box-shadow: 0 20px 44px rgba(73, 59, 50, 0.1);
 }
 
 .product-card-media {
@@ -30,7 +33,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.product-card-img.is-loaded {
+  opacity: 1;
 }
 
 .product-card:hover .product-card-img {
@@ -111,14 +119,21 @@
   gap: 0.35rem;
   min-height: 38px;
   padding: 0.5rem 0.5rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid rgba(197, 167, 125, 0.45);
-  background: rgba(248, 244, 236, 0.96);
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #493b32;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.overlay-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .overlay-action-primary {

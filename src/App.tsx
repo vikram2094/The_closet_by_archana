@@ -34,26 +34,29 @@ function StorefrontShell({
   onReplayIntro: () => void;
 }) {
   const { toastMessage } = useStore();
+  const { pathname } = useLocation();
 
   return (
     <div className={`storefront-shell ${homeReady ? 'is-ready' : ''}`}>
       <ScrollToTop />
       <Navbar onReplayIntro={onReplayIntro} />
       <main className="storefront-main">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/shop" element={<ShopPage />} />
-          <Route path="/collection/:slug" element={<ShopPage />} />
-          <Route path="/product/:id" element={<ProductDetailPage />} />
-          <Route path="/bridal-studio" element={<BridalStudioPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/admin" element={<AdminDashboardPage />} />
-          <Route path="/policy/:type" element={<PolicyPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+        <div key={pathname} className="page-transition-stage">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/collection/:slug" element={<ShopPage />} />
+            <Route path="/product/:id" element={<ProductDetailPage />} />
+            <Route path="/bridal-studio" element={<BridalStudioPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/account" element={<AccountPage />} />
+            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/policy/:type" element={<PolicyPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
       </main>
       <Footer />
       <CartDrawer />

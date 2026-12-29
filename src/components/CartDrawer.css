@@ -1,7 +1,9 @@
 .cart-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(73, 59, 50, 0.42);
+  background-color: rgba(73, 59, 50, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 300;
   display: flex;
   justify-content: flex-end;
@@ -10,10 +12,13 @@
 .cart-drawer {
   width: min(92vw, 420px);
   height: 100%;
-  background-color: #f8f4ec;
+  background-color: rgba(248, 244, 236, 0.94);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border-left: 1px solid rgba(197, 167, 125, 0.35);
   display: flex;
   flex-direction: column;
-  box-shadow: -12px 0 36px rgba(73, 59, 50, 0.16);
+  box-shadow: -16px 0 44px rgba(73, 59, 50, 0.18);
 }
 
 .cart-drawer-header {

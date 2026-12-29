@@ -4,6 +4,7 @@ import { Eye, Heart, ShoppingBag } from 'lucide-react';
 import { Product } from '../types/store';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../utils/format';
+import { useTiltProps } from '../hooks/useLuxuryMotion';
 import './ProductCard.css';
 
 interface ProductCardProps {
@@ -13,7 +14,9 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { wishlist, toggleWishlist, addToCart, setQuickViewProduct } = useStore();
   const [selectedSize, setSelectedSize] = useState(product.sizes[0] || 'Custom');
+  const [imgLoaded, setImgLoaded] = useState(false);
   const isWishlisted = wishlist.includes(product.id);
+  const tiltProps = useTiltProps(2.5);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -26,14 +29,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <article className="product-card">
-      <div className="product-card-media">
+    <article className="product-card tilt-card" {...tiltProps}>
+      <div className={`product-card-media ${imgLoaded ? '' : 'skeleton-shimmer'}`}>
         <Link to={`/product/${product.id}`} className="product-card-img-link">
           <img
             src={product.images[0]}
             alt={product.name}
-            className="product-card-img"
+            className={`product-card-img ${imgLoaded ? 'is-loaded' : ''}`}
             loading="lazy"
+            onLoad={() => setImgLoaded(true)}
           />
         </Link>
 
