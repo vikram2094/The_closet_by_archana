@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { COLLECTIONS } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
-import { CoutureLookRunway } from '../components/CoutureLookRunway';
 import RunwayLookbook, { type RunwayLook } from '../components/ui/runway-lookbook';
 import { ProductCard } from '../components/ProductCard';
 import { buildWhatsAppEnquiryUrl, formatINR } from '../utils/format';
@@ -197,8 +196,8 @@ export const HomePage: React.FC = () => {
           tabs={['Runway', 'Bridal Studio', 'Atelier']}
           nav={COLLECTIONS.map((c) => c.name)}
           activeNav={0}
-          title="Couture Runway 2026"
-          blurb="Hand-embroidered bridal lehengas, heirloom silks, and bespoke blouses crafted in our Hyderabad atelier."
+          title="THE CLOSET BY ARCHANA"
+          blurb="Discover timeless bridal elegance, exquisite hand-embroidered lehengas, and bespoke blouse designs, thoughtfully crafted to make every occasion unforgettable."
           ctaLabel="Shop the look"
           cartCount={cartTotals.itemCount}
           loop={false}
@@ -286,10 +285,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Interactive Fashion Runway Slideshow */}
-      <CoutureLookRunway />
-
-      {/* 5. New Arrivals */}
+      {/* 4. New Arrivals */}
       <section className="section-block" aria-labelledby="arrivals-heading">
         <div className="section-header-row">
           <div>

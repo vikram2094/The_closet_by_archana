@@ -242,8 +242,8 @@ const CSS =
   ".rwl-hit{position:absolute;bottom:0;left:0;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:4px}" +
   ".rwl-hit:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}" +
   ".rwl-copy{position:absolute;left:clamp(16px,3.4vw,44px);top:clamp(20px,4.5vh,44px);z-index:500;max-width:min(440px,52%);pointer-events:none}" +
-  ".rwl-title{margin:0 0 16px;font-size:clamp(15px,1.5vw,22px);font-weight:300;letter-spacing:.08em;line-height:1.2}" +
-  ".rwl-blurb{margin:0;max-width:300px;font-size:clamp(10px,.82vw,12px);line-height:1.65;color:var(--color-muted-foreground)}" +
+  ".rwl-title{margin:0 0 14px;font-family:var(--font-serif,'Cormorant Garamond',Georgia,serif);font-size:clamp(20px,1.9vw,28px);font-weight:400;letter-spacing:.12em;line-height:1.18;color:var(--color-foreground)}" +
+  ".rwl-blurb{margin:0;max-width:340px;font-size:clamp(10.5px,.88vw,12.5px);line-height:1.7;color:var(--color-muted-foreground)}" +
   ".rwl-foot{position:absolute;left:clamp(16px,3.4vw,44px);bottom:clamp(20px,4.5vh,40px);z-index:500}" +
   ".rwl-look{margin:0;display:flex;align-items:flex-end;gap:.55em;font-size:clamp(18px,2vw,30px);font-weight:400;letter-spacing:.1em;line-height:1}" +
   ".rwl-look>span:first-child{line-height:1.15em}" +

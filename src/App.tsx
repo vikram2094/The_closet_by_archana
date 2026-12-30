@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { QuickViewModal } from './components/QuickViewModal';
+import { CoutureLanyardModal } from './components/CoutureLanyardModal';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -61,6 +62,7 @@ function StorefrontShell({
       <Footer />
       <CartDrawer />
       <QuickViewModal />
+      <CoutureLanyardModal active={homeReady} />
       {toastMessage && (
         <div className="couture-toast" role="status">
           {toastMessage}
