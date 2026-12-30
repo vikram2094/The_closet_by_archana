@@ -4,7 +4,7 @@ import LanyardBadge from './ui/lanyard-badge';
 import { useStore } from '../context/StoreContext';
 import './CoutureLanyardModal.css';
 
-const THREE_MINUTES_MS = 3 * 60 * 1000;
+const ONE_MINUTE_MS = 1 * 60 * 1000;
 const STORAGE_KEY = 'tc_lanyard_last_shown';
 
 interface CoutureLanyardModalProps {
@@ -21,18 +21,18 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
   const [email, setEmail] = useState(user?.email ?? '');
   const [occasion, setOccasion] = useState('Bridal Consultation');
 
-  // Show once every 3 minutes after intro completes
+  // Show once every 1 minute after intro completes
   useEffect(() => {
     if (!active) return;
 
     const getDelay = () => {
       try {
         const last = Number(localStorage.getItem(STORAGE_KEY) || '0');
-        if (!last) return THREE_MINUTES_MS;
+        if (!last) return ONE_MINUTE_MS;
         const elapsed = Date.now() - last;
-        return elapsed >= THREE_MINUTES_MS ? THREE_MINUTES_MS : THREE_MINUTES_MS - elapsed;
+        return elapsed >= ONE_MINUTE_MS ? ONE_MINUTE_MS : ONE_MINUTE_MS - elapsed;
       } catch {
-        return THREE_MINUTES_MS;
+        return ONE_MINUTE_MS;
       }
     };
 
@@ -68,7 +68,7 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
       email: email.trim(),
       preferredDate: '',
       outfitType: occasion,
-      notes: 'Submitted via 3-minute Atelier VIP Lanyard Pass popup.',
+      notes: 'Submitted via 1-minute Atelier VIP Lanyard Pass popup.',
     });
     try {
       localStorage.setItem(STORAGE_KEY, String(Date.now()));
@@ -90,7 +90,10 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
       aria-modal="true"
       aria-label="Private Couture Pass Registration"
       onClick={(e) => {
-        if (e.target === e.currentTarget) setOpen(false);
+        const target = e.target as HTMLElement;
+        if (e.target === e.currentTarget || target.classList.contains('lyd-root')) {
+          setOpen(false);
+        }
       }}
     >
       <div className="lanyard-modal-stage">
@@ -104,7 +107,7 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
         </button>
 
         <LanyardBadge
-          height="min(86svh, 620px)"
+          height="100svh"
           cardWidth={isCompact ? 248 : 272}
           strapColor="#493b32"
           inkColor="#c5a77d"
