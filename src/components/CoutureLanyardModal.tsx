@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import LanyardBadge from './ui/lanyard-badge';
 import { useStore } from '../context/StoreContext';
 import './CoutureLanyardModal.css';
 
-const ONE_MINUTE_MS = 1 * 60 * 1000;
+const FIRST_DELAY_MS = 1 * 60 * 1000;
+const REPEAT_DELAY_MS = 5 * 60 * 1000;
 const STORAGE_KEY = 'tc_lanyard_last_shown';
 
 interface CoutureLanyardModalProps {
@@ -15,28 +16,21 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
   const { user, submitEnquiry } = useStore();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const hasShownFirstRef = useRef(false);
 
   const [name, setName] = useState(user?.name ?? '');
   const [phone, setPhone] = useState(user?.phone ?? '');
   const [email, setEmail] = useState(user?.email ?? '');
   const [occasion, setOccasion] = useState('Bridal Consultation');
 
-  // Show once every 1 minute after intro completes
+  // Show first after 1 minute, then every 5 minutes after closing
   useEffect(() => {
-    if (!active) return;
+    if (!active || open) return;
 
-    const getDelay = () => {
-      try {
-        const last = Number(localStorage.getItem(STORAGE_KEY) || '0');
-        if (!last) return ONE_MINUTE_MS;
-        const elapsed = Date.now() - last;
-        return elapsed >= ONE_MINUTE_MS ? ONE_MINUTE_MS : ONE_MINUTE_MS - elapsed;
-      } catch {
-        return ONE_MINUTE_MS;
-      }
-    };
+    const delay = hasShownFirstRef.current ? REPEAT_DELAY_MS : FIRST_DELAY_MS;
 
     const timer = window.setTimeout(() => {
+      hasShownFirstRef.current = true;
       try {
         localStorage.setItem(STORAGE_KEY, String(Date.now()));
       } catch {
@@ -44,7 +38,7 @@ export const CoutureLanyardModal: React.FC<CoutureLanyardModalProps> = ({ active
       }
       setSubmitted(false);
       setOpen(true);
-    }, getDelay());
+    }, delay);
 
     return () => window.clearTimeout(timer);
   }, [active, open]);

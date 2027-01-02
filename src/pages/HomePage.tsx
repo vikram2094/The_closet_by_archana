@@ -12,6 +12,8 @@ import {
 import { COLLECTIONS } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import RunwayLookbook, { type RunwayLook } from '../components/ui/runway-lookbook';
+import { type FolderSheet } from '../components/ui/frosted-folder-lookbook';
+import { CoutureArchiveBook } from '../components/CoutureArchiveBook';
 import { ProductCard } from '../components/ProductCard';
 import { buildWhatsAppEnquiryUrl, formatINR } from '../utils/format';
 import {
@@ -66,13 +68,97 @@ const SERVICES = [
   },
 ];
 
-const GALLERY_IMAGES = [
-  { src: '/images/collection-bridal.png', alt: 'Dusty rose bridal lehenga' },
-  { src: '/images/collection-sarees.png', alt: 'Champagne Banarasi silk saree' },
-  { src: '/images/collection-anarkali.png', alt: 'Sage and ivory silk Anarkali' },
-  { src: '/images/collection-blouses.png', alt: 'Zardozi bridal blouse' },
-  { src: '/images/craftsmanship-zari.png', alt: 'Hand zardozi embroidery detail' },
-  { src: '/images/collection-kidswear.png', alt: 'Festive heirloom kidswear' },
+const GALLERY_SHEETS: FolderSheet[] = [
+  {
+    image: '/images/collection-bridal.png',
+    alt: 'Dusty rose bridal lehenga',
+    code: 'Look 01',
+    title: 'Bridal Lehenga',
+    detail: 'Dusty rose & zardozi',
+  },
+  {
+    image: '/images/collection-sarees.png',
+    alt: 'Champagne Banarasi silk saree',
+    code: 'Look 02',
+    title: 'Banarasi Silk',
+    detail: 'Champagne handloom',
+  },
+  {
+    image: '/images/collection-anarkali.png',
+    alt: 'Sage and ivory silk Anarkali',
+    code: 'Look 03',
+    title: 'Kalidar Anarkali',
+    detail: 'Sage & ivory silk',
+  },
+  {
+    image: '/images/collection-blouses.png',
+    alt: 'Zardozi bridal blouse',
+    code: 'Look 04',
+    title: 'Couture Blouse',
+    detail: 'Handworked kasab',
+  },
+];
+
+const MENS_SHEETS: FolderSheet[] = [
+  {
+    image: '/images/mens-sherwani.jpg',
+    alt: 'Ivory silk sherwani with antique gold embroidery',
+    code: 'Look 01',
+    title: 'Ivory Silk Sherwani',
+    detail: 'Antique gold zardozi',
+  },
+  {
+    image: '/images/mens-kurta.jpg',
+    alt: 'Champagne-sage silk kurta and Nehru jacket',
+    code: 'Look 02',
+    title: 'Champagne Nehru Set',
+    detail: 'Raw silk tailoring',
+  },
+  {
+    image: '/images/craftsmanship-zari.png',
+    alt: 'Handcrafted zardozi sherwani embroidery detail',
+    code: 'Look 03',
+    title: 'Zardozi Achkan',
+    detail: 'Heirloom handwork',
+  },
+  {
+    image: '/images/mens-sherwani.jpg',
+    alt: 'Bespoke groom bandhgala ensemble',
+    code: 'Look 04',
+    title: 'Royal Bandhgala',
+    detail: 'Bespoke groom edit',
+  },
+];
+
+const KIDS_SHEETS: FolderSheet[] = [
+  {
+    image: '/images/kids-festive.jpg',
+    alt: 'Pastel rose and ivory festive kids lehenga and kurta',
+    code: 'Look 01',
+    title: 'Festive Silk Duo',
+    detail: 'Dusty rose & ivory',
+  },
+  {
+    image: '/images/collection-kidswear.png',
+    alt: 'Heirloom festive kidswear silk lehenga',
+    code: 'Look 02',
+    title: 'Heirloom Pattu Set',
+    detail: 'Soft handloom silk',
+  },
+  {
+    image: '/images/craftsmanship-zari.png',
+    alt: 'Delicate zari border on kidswear',
+    code: 'Look 03',
+    title: 'Zari Border Edit',
+    detail: 'Gentle cotton lining',
+  },
+  {
+    image: '/images/kids-festive.jpg',
+    alt: 'Bespoke kids wedding celebration outfit',
+    code: 'Look 04',
+    title: 'Celebration Kurta',
+    detail: 'Tailored festive wear',
+  },
 ];
 
 export const HomePage: React.FC = () => {
@@ -102,8 +188,14 @@ export const HomePage: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
-  const newArrivals = products.filter((p) => p.isNewArrival).slice(0, 4);
-  const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 4);
+  const [womenBookOpen, setWomenBookOpen] = useState(false);
+  const [menBookOpen, setMenBookOpen] = useState(false);
+  const [kidsBookOpen, setKidsBookOpen] = useState(false);
+
+  const bestSellers = useMemo(() => {
+    const flagged = products.filter((p) => p.isBestSeller);
+    return (flagged.length > 0 ? flagged : products).slice(0, 4);
+  }, [products]);
 
   const runwayLookbookLooks: RunwayLook[] = useMemo(() => {
     const cutoutSources = [
@@ -285,27 +377,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. New Arrivals */}
-      <section className="section-block" aria-labelledby="arrivals-heading">
-        <div className="section-header-row">
-          <div>
-            <span className="eyebrow-label">Sample Atelier Catalog</span>
-            <h2 id="arrivals-heading" className="section-title">
-              New Arrivals
-            </h2>
-          </div>
-          <Link to="/shop" className="btn-couture-outline">
-            View All Couture
-          </Link>
-        </div>
-
-        <div className="products-grid">
-          {newArrivals.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
       {/* 6. Featured Collections */}
       <section
         id="featured-collections"
@@ -457,25 +528,159 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 10. Instagram Gallery */}
-      <section id="gallery" className="section-block">
+      {/* 10. Instagram Gallery — Three Vertical Editorial Lookbook Collections */}
+      <section id="gallery" className="section-block lookbook-archive-section">
         <div className="section-header">
           <span className="eyebrow-label">Lookbook · {siteContent.instagramHandle}</span>
           <h2 className="section-title">Instagram Gallery</h2>
         </div>
 
-        <div className="gallery-grid-3">
-          {GALLERY_IMAGES.map((img, i) => (
-            <a
-              key={i}
-              href="https://instagram.com/theclosetby_archana"
-              target="_blank"
-              rel="noreferrer"
-              className="gallery-card"
-            >
-              <img src={img.src} alt={img.alt} loading="lazy" />
-            </a>
-          ))}
+        {/* FILE 01 – WOMEN'S COLLECTION (Image Left | Text Right) */}
+        <div className="lookbook-editorial-row">
+          <div className="lookbook-editorial-media">
+            <CoutureArchiveBook
+              coverImage="/images/dresses/dress-blush.png"
+              coverAlt="Women's Bridal Couture Lookbook"
+              archiveLabelTop="LOOKBOOK"
+              archiveLabelBottom="ARCHIVE"
+              discoverCaption="Discover Our Collections"
+              sheets={GALLERY_SHEETS}
+              open={womenBookOpen}
+              onOpenChange={setWomenBookOpen}
+              openLabel="Open Women's Lookbook"
+              closeLabel="Close Women's Lookbook"
+            />
+          </div>
+          <div className="lookbook-editorial-copy">
+            <span className="lookbook-index-pill">
+              <strong>01</strong> WOMEN&apos;S COLLECTION
+            </span>
+            <h3 className="lookbook-editorial-heading">
+              Timeless Elegance, Beautifully Curated.
+            </h3>
+            <p className="editorial-copy">
+              Discover exquisite bridal lehengas, elegant sarees and bespoke blouse designs
+              for every special occasion.
+            </p>
+            <div className="lookbook-editorial-actions">
+              <button
+                type="button"
+                className="btn-couture-primary magnetic-btn"
+                onClick={() => setWomenBookOpen((prev) => !prev)}
+                {...magneticProps}
+              >
+                {womenBookOpen ? "Close Women's Lookbook" : "Explore Women's Collection"}{' '}
+                <ArrowRight size={15} />
+              </button>
+              <Link to="/collection/bridal" className="btn-couture-outline">
+                Shop Women&apos;s
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <hr className="lookbook-row-divider" />
+
+        {/* FILE 02 – MEN'S COLLECTION (Text Left | Image Right) */}
+        <div className="lookbook-editorial-row is-reversed">
+          <div className="lookbook-editorial-copy">
+            <span className="lookbook-index-pill">
+              <strong>02</strong> MEN&apos;S COLLECTION
+            </span>
+            <h3 className="lookbook-editorial-heading">
+              Redefining Traditional Elegance.
+            </h3>
+            <p className="editorial-copy">
+              Explore sophisticated sherwanis, refined kurtas and timeless occasion wear
+              crafted for unforgettable celebrations.
+            </p>
+            <div className="lookbook-editorial-actions">
+              <button
+                type="button"
+                className="btn-couture-primary magnetic-btn"
+                onClick={() => setMenBookOpen((prev) => !prev)}
+                {...magneticProps}
+              >
+                {menBookOpen ? "Close Men's Lookbook" : "Explore Men's Collection"}{' '}
+                <ArrowRight size={15} />
+              </button>
+              <Link to="/bridal-studio" className="btn-couture-outline">
+                Book Men&apos;s Styling
+              </Link>
+            </div>
+          </div>
+          <div className="lookbook-editorial-media">
+            <CoutureArchiveBook
+              coverImage="/images/mens-sherwani.jpg"
+              coverAlt="Men's Sherwani & Ethnic Collection"
+              archiveLabelTop="MEN'S"
+              archiveLabelBottom="COLLECTION"
+              discoverCaption="Redefining Traditional Elegance"
+              sheets={MENS_SHEETS}
+              open={menBookOpen}
+              onOpenChange={setMenBookOpen}
+              openLabel="Open Men's Lookbook"
+              closeLabel="Close Men's Lookbook"
+            />
+          </div>
+        </div>
+
+        <hr className="lookbook-row-divider" />
+
+        {/* FILE 03 – KIDS' COLLECTION (Image Left | Text Right) */}
+        <div className="lookbook-editorial-row">
+          <div className="lookbook-editorial-media">
+            <CoutureArchiveBook
+              coverImage="/images/kids-festive.jpg"
+              coverAlt="Kids' Festive Ethnic Collection"
+              archiveLabelTop="KIDS'"
+              archiveLabelBottom="COLLECTION"
+              discoverCaption="Little Moments, Beautifully Dressed"
+              sheets={KIDS_SHEETS}
+              open={kidsBookOpen}
+              onOpenChange={setKidsBookOpen}
+              openLabel="Open Kids' Lookbook"
+              closeLabel="Close Kids' Lookbook"
+            />
+          </div>
+          <div className="lookbook-editorial-copy">
+            <span className="lookbook-index-pill">
+              <strong>03</strong> KIDS&apos; COLLECTION
+            </span>
+            <h3 className="lookbook-editorial-heading">
+              Little Moments, Beautifully Dressed.
+            </h3>
+            <p className="editorial-copy">
+              Discover charming festive outfits and adorable ethnic styles designed for your
+              little ones.
+            </p>
+            <div className="lookbook-editorial-actions">
+              <button
+                type="button"
+                className="btn-couture-primary magnetic-btn"
+                onClick={() => setKidsBookOpen((prev) => !prev)}
+                {...magneticProps}
+              >
+                {kidsBookOpen ? "Close Kids' Lookbook" : "Explore Kids' Collection"}{' '}
+                <ArrowRight size={15} />
+              </button>
+              <Link to="/collection/kidswear" className="btn-couture-outline">
+                Shop Kidswear
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '2.25rem' }}>
+          <a
+            href="https://instagram.com/theclosetby_archana"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-couture-outline magnetic-btn"
+            {...magneticProps}
+          >
+            Follow {siteContent.instagramHandle} <ArrowRight size={15} />
+          </a>
         </div>
       </section>
 

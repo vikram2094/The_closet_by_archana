@@ -586,7 +586,7 @@
 
 /* Sections */
 .section-block {
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
   max-width: 1360px;
   margin: 0 auto;
 }
@@ -604,7 +604,7 @@
 
 .section-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .section-header-row {
@@ -613,7 +613,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Collections Grid — Asymmetric Editorial Bento on Desktop */
@@ -1563,6 +1563,208 @@
 
 .gallery-card:hover img {
   transform: scale(1.05);
+}
+
+/* Custom Ivory Editorial Cover inside FrostedFolderLookbook */
+.folder-couture-cover {
+  width: 100%;
+  height: 100%;
+  padding: 4.2%;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.folder-couture-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(184, 149, 89, 0.62);
+  padding: 5.5% 9% 5.5% 5.5%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 5%;
+  align-items: center;
+}
+
+.folder-couture-floral {
+  position: absolute;
+  top: -2%;
+  left: -2%;
+  width: 30%;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.folder-couture-left {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 0;
+}
+
+.folder-couture-arch {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: 999px 999px 2px 2px;
+  overflow: hidden;
+  padding: 8% 6% 4%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #efe2cf 0%, #e4d1ba 100%);
+  box-shadow: inset 8px 10px 22px rgba(73, 59, 50, 0.18);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.folder-couture-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(4px 8px 12px rgba(73, 59, 50, 0.22));
+}
+
+.folder-couture-discover {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.66rem, 1.05vw, 0.9rem);
+  color: #493b32;
+  white-space: nowrap;
+}
+
+.folder-couture-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #493b32;
+}
+
+.folder-couture-logo {
+  width: clamp(32px, 4.4vw, 52px);
+  height: auto;
+  margin-bottom: 0.45rem;
+  object-fit: contain;
+}
+
+.folder-couture-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(0.74rem, 1.15vw, 1.06rem);
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.folder-couture-sub {
+  font-size: clamp(0.36rem, 0.55vw, 0.48rem);
+  letter-spacing: 0.24em;
+  color: #6e655f;
+  margin-top: 0.18rem;
+}
+
+.folder-couture-rule {
+  width: 58%;
+  height: 1px;
+  background: rgba(184, 149, 89, 0.55);
+  margin: 0.55rem 0;
+}
+
+.folder-couture-archive {
+  font-family: var(--font-serif);
+  font-size: clamp(0.55rem, 0.95vw, 0.82rem);
+  letter-spacing: 0.18em;
+  line-height: 1.35;
+}
+
+/* Three Vertical Alternating Lookbook Sections */
+.lookbook-archive-section {
+  max-width: 1320px;
+}
+
+.lookbook-editorial-row {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0;
+}
+
+.lookbook-editorial-row.is-reversed {
+  grid-template-columns: 0.88fr 1.12fr;
+}
+
+.lookbook-editorial-media {
+  min-width: 0;
+  width: 100%;
+}
+
+.lookbook-editorial-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.lookbook-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c6b32;
+  background: rgba(245, 237, 224, 0.85);
+  border: 1px solid rgba(197, 167, 125, 0.38);
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+}
+
+.lookbook-editorial-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.14;
+  color: #2c2623;
+}
+
+.lookbook-editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.lookbook-row-divider {
+  border: 0;
+  height: 1px;
+  margin: clamp(1rem, 2.5vw, 1.75rem) 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 167, 125, 0.45) 20%,
+    rgba(197, 167, 125, 0.45) 80%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .lookbook-editorial-row,
+  .lookbook-editorial-row.is-reversed {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .lookbook-editorial-row.is-reversed .lookbook-editorial-media {
+    order: -1;
+  }
 }
 
 .newsletter-panel {
